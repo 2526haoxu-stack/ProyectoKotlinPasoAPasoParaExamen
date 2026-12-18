@@ -21,15 +21,21 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // Fragment inicial (solo la primera vez, no al girar la pantalla)
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .add(R.id.fragmentContainerView, HomeFragment())
+                .commit()
+        }
+
         bottomNav = findViewById(R.id.bottom_navigation)
 
         // ---------------> Esta parte es solo cuando tienes los fragmentos o las actividades creadas, para poder navegar
         bottomNav.setOnItemSelectedListener { item ->
             val selectedFragment: Fragment? = when (item.itemId) {
-                R.id.help_fragment -> HelpFragment()
-                R.id.home_fragment -> firstFragment()
-                R.id.profile_fragment -> ProfileFragment()
-                R.id.my_recipe_fragment -> MyRecipeFragment()
+                R.id.home_fragment -> HomeFragment()
+                R.id.send_fragment -> SendFragment()
+                R.id.wifi_fragment -> WifiFragment()
                 else -> null
             }
 

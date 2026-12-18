@@ -5,11 +5,11 @@
         android:icon="@drawable/home_24dp"
         android:title="@string/option_menu"/>
     <item
-        android:id="@+id/profile_fragment"
+        android:id="@+id/wifi_fragment"
         android:icon="@drawable/wifi_24dp"
         android:title="@string/option_wifi"/>
     <item
-        android:id="@+id/my_recipe_fragment"
+        android:id="@+id/send_fragment"
         android:icon="@drawable/send_24dp"
         android:title="@string/option_send"/>
 </menu>
