@@ -1,8 +1,13 @@
 package com.example.proyectokotlinpasoapasoparaexamen1
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -10,6 +15,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
     lateinit var bottomNav : BottomNavigationView
+    lateinit var appbar : Toolbar
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +35,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         bottomNav = findViewById(R.id.bottom_navigation)
+        appbar = findViewById(R.id.my_toolbar)
+
+        setSupportActionBar(appbar)
 
         // ---------------> Esta parte es solo cuando tienes los fragmentos o las actividades creadas, para poder navegar
         bottomNav.setOnItemSelectedListener { item ->
@@ -47,5 +56,28 @@ class MainActivity : AppCompatActivity() {
             }
             true // Indica que la selecció ha estat gestionada
         } // ---------------->
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.appbar_menu, menu)
+        return true;
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.setting -> {
+                val intent = Intent(this, SettingActivity::class.java)
+                startActivity(intent)
+                Toast.makeText(this, "Has entrado a la configuración", Toast.LENGTH_SHORT).show()
+                true
+            }
+            R.id.signOut -> {
+                val intent = Intent(this, SignOutActivity::class.java)
+                startActivity(intent)
+                Toast.makeText(this, "Has cerrado la sesión", Toast.LENGTH_SHORT).show()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 }

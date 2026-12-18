@@ -22,8 +22,14 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".WifiActivity"
+            android:name=".SignOutActivity"
             android:exported="false"
+            android:theme="@style/Theme.ProyectoKotlinPasoAPasoParaExamen1"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".SettingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.ProyectoKotlinPasoAPasoParaExamen1"
             android:windowSoftInputMode="adjustResize" />
     </application>
 
