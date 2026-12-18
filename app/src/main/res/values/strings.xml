@@ -1,3 +1,6 @@
 <resources>
     <string name="app_name">ProyectoKotlinPasoAPasoParaExamen1</string>
+    <string name="option_menu">menu</string>
+    <string name="option_wifi">wifi</string>
+    <string name="option_send">send</string>
 </resources>
